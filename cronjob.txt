@@ -1,0 +1,5 @@
+# Run cleanup every night at 2am
+0 2 * * * docker run --rm \
+  -v /path/to/your/project:/app \
+  -v /path/to/your/credentials:/root/.credentials \
+  gmail-drive-cleanup:latest
