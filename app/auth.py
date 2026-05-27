@@ -50,19 +50,13 @@ def get_creds(account_email=None, credentials_file='credentials.json'):
             
             flow = InstalledAppFlow.from_client_secrets_file(credentials_file, SCOPES)
             
-            # Try to run local server first (for GUI environments)
+            # Run local server on port 8080 (fixed port for more stable redirection)
             try:
-                logger.info("Opening browser for authentication...")
-                creds = flow.run_local_server(port=0, open_browser=True)
+                logger.info("Please authorize this application...")
+                creds = flow.run_local_server(port=8080, open_browser=False)
             except Exception as e:
-                logger.warning(f"Browser authentication failed: {e}")
-                logger.info("Falling back to console authentication...")
-                try:
-                    # Fallback to console mode
-                    creds = flow.run_console()
-                except Exception as e2:
-                    logger.error(f"Console authentication also failed: {e2}")
-                    raise
+                logger.error(f"Authentication failed: {e}")
+                raise
 
         with open(token_path, 'wb') as token:
             pickle.dump(creds, token)

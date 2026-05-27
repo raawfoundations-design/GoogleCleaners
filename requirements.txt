@@ -3,3 +3,5 @@ google-auth
 google-auth-httplib2
 google-auth-oauthlib
 PyYAML
+boto3>=1.26.0
+cryptography>=40.0.0

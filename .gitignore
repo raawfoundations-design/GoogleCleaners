@@ -2,8 +2,9 @@
 token_*.pickle
 token.pickle
 
-# Credentials file
+# Credentials files
 credentials.json
+config.yaml
 
 # Python cache
 __pycache__/

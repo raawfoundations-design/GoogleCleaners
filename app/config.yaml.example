@@ -1,0 +1,59 @@
+# Gmail configuration
+gmail:
+  # List of Google accounts to clean (optional - if empty, uses current authenticated account)
+  accounts: 
+    - "icanworkconstruction@gmail.com"
+    - "raawfoundations@gmail.com"
+    - "2712ido@gmail.com"
+    - "johnsoneio@gmail.com"
+    - "idowukokumojohnson@gmail.com"
+    - "googsoupbow@gmail.com"
+    - "workoutplusjesuschrist@gmail.com"
+    - "zionitetempleii@gmail.com"
+    - "spartanicecream@gmail.com"
+
+  # Delete emails older than this many days that lack attachments
+  old_email_days: 14
+  # Action to take with old emails without attachments: "trash" or "delete"
+  old_email_no_attachment_action: "trash"
+  # Move emails from same sender to folder if count exceeds this threshold
+  duplicate_sender_threshold: 8
+  duplicate_sender_folder: "Duplicate Senders"
+  # Document file types to preserve (emails with these attachments won't be deleted)
+  allowed_document_types:
+    - "pdf"
+    - "doc"
+    - "docx"
+    - "xls"
+    - "xlsx"
+    - "ppt"
+    - "pptx"
+    - "txt"
+    - "csv"
+  # Job site emails configuration
+  job_sites_folder: "Job Opportunities"
+  job_site_senders:
+    - "indeed"
+    - "linkedin"
+    - "glassdoor"
+    - "monster"
+    - "ziprecruiter"
+    - "dice"
+    - "builtin"
+    - "hired"
+
+# Drive configuration
+drive:
+  delete_older_than_days: 365
+  archive_folder_name: "Old Archive"
+  size_gb_threshold: 1
+  # S3 backup configuration
+  s3_backup_enabled: true
+  s3_bucket: "cyberpunktokyojapan"
+  s3_region: "us-east-1"
+  s3_encryption: "AES256"  # "AES256" or "aws:kms"
+  s3_folder_size_threshold_mb: 200  # Folders larger than 200 MB
+  delete_after_backup_threshold_mb: 500  # Delete folders larger than 500 MB after backup
+  # AWS credentials (use environment variables instead of hardcoding here)
+  # Set AWS_ACCESS_KEY_ID and AWS_SECRET_ACCESS_KEY environment variables
+  # Or set them in app/config.yaml (which is in .gitignore)
